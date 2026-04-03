@@ -1,60 +1,76 @@
 import time
-from shlex import join
 import pyperclip
-import keyboard
+import msvcrt
 
 run = True
 
 while run:
-    usrInput = input("What would you like to have converted?")
+    usrInput = input("\nWhat would you like to have converted?")
     inputToList = list(usrInput)
     sawToothOutput = ""
 
     
-    def convert(inputToList):
-        for pos in range(len(inputToList)):
+    def convert(content):
+        for pos in range(len(content)):
             if pos % 2 == 0:
-                inputToList[pos] = inputToList[pos].upper()
+                content[pos] = content[pos].upper()
             else:
-                inputToList[pos] = inputToList[pos].lower()
-        return (inputToList)
+                content[pos] = content[pos].lower()
+        sawToothOutput = "".join(inputToList)
+        print("Conversion successful: " + sawToothOutput + "\n")
+
+        print("Would you like to save this to your clipboard? (y/n)")
+        while True:
+            pressedKey = str(msvcrt.getwch())
+            if pressedKey == "y":
+                pyperclip.copy(sawToothOutput)
+                break
+            else:
+                break
+
+        return content
+
 
     if usrInput == "":
         print("Your input is empty. It cannot be empty!")
         continue
-        
     elif usrInput.replace(" ", "").isalpha():
         convert(inputToList)
-
     else:
-        choiceNonAlpha = input("Not alphabetic. Try to convert anyway? (y/n)")
-        if choiceNonAlpha == "y":
-            convert(inputToList)
+        print("Not alphabetic. Try to convert anyway? (y/n)")
+        while True:
+            pressedKey = str(msvcrt.getwch())
+            if pressedKey == "y":
+                convert(inputToList)
+                break
+            else:
+                print("Bye")
+                break
         
-    sawToothOutput = "".join(inputToList)
-    print("Converson succesful: " + sawToothOutput)
-
-    choiceClipboard = input("Would you like to save this to your clipboard? (y/n)")
-    if choiceClipboard == "y":
-        pyperclip.copy(sawToothOutput)
-
     print("Do it again? (y/n)")
     while True:
-        try:
-            if keyboard.is_pressed("n"):
-                print("\nThis message will self destruct in")
-                print("3...")
-                time.sleep(1)
-                print("2...")
-                time.sleep(1)
-                print("1...")
-                time.sleep(1)
-                #print("BOOM!")
-                #time.sleep(3)
+        pressedKey = str(msvcrt.getwch())
 
-                run = False
-        except:
-            continue
+        if pressedKey == "n":
+            time.sleep(1/100)
+            print("\nThis message will self destruct in")
+            print("3...")
+            time.sleep(1)
+            print("2...")
+            time.sleep(1)
+            print("1...")
+            time.sleep(1)
+            #print("BOOM!")
+            #time.sleep(3)
+
+            run = False
+            break
+        elif pressedKey == "y":
+            time.sleep(1/100)
+            break
+        else:
+            print("Not a valid key. Try again...")
+
 
 
 
