@@ -1,11 +1,11 @@
 import time
 from shlex import join
 import pyperclip
-
+import keyboard
 
 run = True
 
-while run == True:
+while run:
     usrInput = input("What would you like to have converted?")
     inputToList = list(usrInput)
     sawToothOutput = ""
@@ -27,30 +27,34 @@ while run == True:
         convert(inputToList)
 
     else:
-        choiceNonAlpha = input("Not alphabetic. Try to convert anyway?")
+        choiceNonAlpha = input("Not alphabetic. Try to convert anyway? (y/n)")
         if choiceNonAlpha == "y":
             convert(inputToList)
         
     sawToothOutput = "".join(inputToList)
     print("Converson succesful: " + sawToothOutput)
 
-    choiceClipboard = input("Would you like to save this to your clipboard?")
+    choiceClipboard = input("Would you like to save this to your clipboard? (y/n)")
     if choiceClipboard == "y":
         pyperclip.copy(sawToothOutput)
 
-    choice = input("Again?")
-    if choice.lower() != "y":
-        print("This message will self destruct in")
-        print("3...")
-        time.sleep(1)
-        print("2...")
-        time.sleep(1)
-        print("1...")
-        time.sleep(1)
-        #print("BOOM!")
-        #time.sleep(3)
-        
-        run = False
+    print("Do it again? (y/n)")
+    while True:
+        try:
+            if keyboard.is_pressed("n"):
+                print("\nThis message will self destruct in")
+                print("3...")
+                time.sleep(1)
+                print("2...")
+                time.sleep(1)
+                print("1...")
+                time.sleep(1)
+                #print("BOOM!")
+                #time.sleep(3)
+
+                run = False
+        except:
+            continue
 
 
 
