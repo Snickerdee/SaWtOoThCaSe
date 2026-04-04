@@ -2,20 +2,32 @@ import time
 import pyperclip
 import msvcrt
 
+startLowerCase = 0
 run = True
 
 while run:
+    #Welcome message and turning input into list
     usrInput = input("\nWhat would you like to have converted?")
     inputToList = list(usrInput)
     sawToothOutput = ""
 
-    
-    def convert(content):
-        for pos in range(len(content)):
-            if pos % 2 == 0:
-                content[pos] = content[pos].upper()
+    print("Start with a lowercase character? (y/n)")
+    while True:
+        pressedKey = str(msvcrt.getwch())
+        if pressedKey == "y":
+            startLowerCase = 1
+            break
+        else:
+            startLowerCase = 0
+            break
+
+    #Conversion engine takes positions of
+    def convert(sentence):
+        for pos in range(len(sentence)):
+            if pos % 2 == startLowerCase:
+                sentence[pos] = sentence[pos].upper()
             else:
-                content[pos] = content[pos].lower()
+                sentence[pos] = sentence[pos].lower()
         sawToothOutput = "".join(inputToList)
         print("Conversion successful: " + sawToothOutput + "\n")
 
@@ -28,7 +40,7 @@ while run:
             else:
                 break
 
-        return content
+        return sentence
 
 
     if usrInput == "":
@@ -47,7 +59,7 @@ while run:
                 print("Bye")
                 break
         
-    print("Do it again? (y/n)")
+    print("Do another conversion? (y/n)")
     while True:
         pressedKey = str(msvcrt.getwch())
 
@@ -70,13 +82,3 @@ while run:
             break
         else:
             print("Not a valid key. Try again...")
-
-
-
-
-
-
-
-
-
-
